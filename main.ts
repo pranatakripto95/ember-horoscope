@@ -22,8 +22,18 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-const HOROSCOPE =
-  "The stars promise a quiet week on call, which is how you will know the outage has already started.";
+// The line is built in two parts so the turn is visible in the code:
+// a calm forecast clause, then the clause that undercuts it. The
+// assembled text is the entry, byte for byte — no word is added or
+// dropped when the parts join.
+
+const FORECAST = "The stars promise a quiet week on call";
+const TURN = "which is how you will know the outage has already started.";
+
+function buildEntry(): string {
+  return `${FORECAST}, ${TURN}`;
+}
+
 const OUT_DIR = "/output";
 const OUT_FILE = join(OUT_DIR, "entry.txt");
 const MAX_CHARS = 159;
@@ -48,4 +58,4 @@ function writeEntry(line: string): void {
   console.log(line);
 }
 
-writeEntry(HOROSCOPE);
+writeEntry(buildEntry());
